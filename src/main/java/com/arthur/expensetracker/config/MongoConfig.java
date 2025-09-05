@@ -5,6 +5,7 @@ package com.arthur.expensetracker.config;
 
 import com.mongodb.ConnectionString;
 import com.mongodb.MongoClientSettings;
+import com.mongodb.client.MongoClient;
 import com.mongodb.client.MongoClients;
 import com.mongodb.client.MongoDatabase;
 import org.bson.codecs.configuration.CodecRegistries;
@@ -12,7 +13,7 @@ import org.bson.codecs.pojo.PojoCodecProvider;
 
 public class MongoConfig {
     // declaraçao de variaveis clientes
-    private static final String URI = "monogodb://localhost:27017";
+    private static final String URI = "mongodb://localhost:27017";
     private static final MongoConfig client;
     public static final MongoDatabase db;
 
@@ -27,7 +28,7 @@ public class MongoConfig {
         )).applyConnectionString(new ConnectionString(URI)).build();
 
         client = MongoClients.create(settings);
-        db = client.getDatabase("expensetracker");
+        db = ((MongoClient) client).getDatabase("expensetracker");
     }
     private MongoConfig(){}
 
